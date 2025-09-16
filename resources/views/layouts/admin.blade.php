@@ -6,15 +6,17 @@
     <title>@yield('title', 'Admin Panel')</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
+    <!-- Font Awesome CDN -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- ApexCharts CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.49.1/dist/apexcharts.min.js"></script>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     @yield('css')
 </head>
 <body class="bg-gray-100 text-gray-900">
-
-   <div class="flex min-h-screen">
+    <div class="flex min-h-screen">
         <!-- Sidebar -->
         @include('admin.blocks.sidebar')
 

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Bán Sách</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome CDN (cho bảng) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- ApexCharts CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.49.1/dist/apexcharts.min.js"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+    <div class="container mx-auto p-6">
+        <!-- Bộ lọc ngày -->
+        <div class="mb-6 bg-white rounded-lg shadow-lg p-6 flex flex-col md:flex-row md:items-center md:space-x-4 space-y-4 md:space-y-0">
+            <div class="flex items-center space-x-4">
+                <label for="startDate" class="text-lg font-semibold text-gray-800">Từ ngày:</label>
+                <input type="date" id="startDate" class="border rounded p-2" max="2025-09-14">
+            </div>
+            <div class="flex items-center space-x-4">
+                <label for="endDate" class="text-lg font-semibold text-gray-800">Đến ngày:</label>
+                <input type="date" id="endDate" class="border rounded p-2" max="2025-09-14">
+            </div>
+            <div class="flex space-x-2">
+                <button id="weekFilter" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Tuần này</button>
+                <button id="monthFilter" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Tháng này</button>
+                <button id="lastMonthFilter" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Tháng trước</button>
+            </div>
+        </div>
+
+        <!-- Các thẻ thống kê -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Thẻ 1: Tổng số sách bán được -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <div class="flex flex-col">
+                    <h2 class="text-xl font-semibold text-gray-800">Tổng sách bán</h2>
+                    <p id="totalBooks" class="text-2xl font-bold text-blue-600 mt-1">1,234</p>
+                    <p id="totalBooksTrend" class="text-sm text-gray-500">Tăng 5% so với kỳ trước</p>
+                </div>
+            </div>
+
+            <!-- Thẻ 2: Doanh thu -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <div class="flex flex-col">
+                    <h2 class="text-xl font-semibold text-gray-800">Doanh thu</h2>
+                    <p id="revenue" class="text-2xl font-bold text-green-600 mt-1">2,500,000 VNĐ</p>
+                    <p id="revenueTrend" class="text-sm text-gray-500">Tăng 8% so với kỳ trước</p>
+                </div>
+            </div>
+
+            <!-- Thẻ 3: Đơn hàng mới -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <div class="flex flex-col">
+                    <h2 class="text-xl font-semibold text-gray-800">Đơn hàng mới</h2>
+                    <p id="newOrders" class="text-2xl font-bold text-purple-600 mt-1">156</p>
+                    <p id="newOrdersTrend" class="text-sm text-gray-500">Giảm 2% so với kỳ trước</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Biểu đồ và bảng dữ liệu -->
+        <div class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Biểu đồ -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4 flex items-start">
+                    <i class="fas fa-chart-line text-lg text-gray-600 mr-2"></i>
+                    Doanh thu theo thời gian
+                </h2>
+                <div id="revenueChart" class="w-full h-64"></div>
+            </div>
+
+            <!-- Top 5 sản phẩm bán chạy -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4 flex items-start">
+                    <i class="fas fa-star text-lg text-gray-600 mr-2"></i>
+                    Top 5 sách bán chạy
+                </h2>
+                <table class="w-full text-left">
+                    <thead>
+                        <tr class="text-gray-600">
+                            <th class="pb-3">STT</th>
+                            <th class="pb-3">Tên sách</th>
+                            <th class="pb-3">Số lượng</th>
+                            <th class="pb-3">Doanh thu</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-t">
+                            <td class="py-3">1</td>
+                            <td>Nhà Giả Kim</td>
+                            <td>150</td>
+                            <td>2,250,000 VNĐ</td>
+                        </tr>
+                        <tr class="border-t">
+                            <td class="py-3">2</td>
+                            <td>Đắc Nhân Tâm</td>
+                            <td>120</td>
+                            <td>1,800,000 VNĐ</td>
+                        </tr>
+                        <tr class="border-t">
+                            <td class="py-3">3</td>
+                            <td>Harry Potter</td>
+                            <td>100</td>
+                            <td>2,000,000 VNĐ</td>
+                        </tr>
+                        <tr class="border-t">
+                            <td class="py-3">4</td>
+                            <td>Tư Duy Nhanh và Chậm</td>
+                            <td>80</td>
+                            <td>1,600,000 VNĐ</td>
+                        </tr>
+                        <tr class="border-t">
+                            <td class="py-3">5</td>
+                            <td>Người Giàu Có Nhất Thành Babylon</td>
+                            <td>70</td>
+                            <td>1,050,000 VNĐ</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Bảng đơn hàng gần đây -->
+        <div class="mt-6 bg-white rounded-lg shadow-lg p-6">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4 flex items-start">
+                <i class="fas fa-receipt text-lg text-gray-600 mr-2"></i>
+                Đơn hàng gần đây
+            </h2>
+            <table class="w-full text-left">
+                <thead>
+                    <tr class="text-gray-600">
+                        <th class="pb-3">Mã đơn</th>
+                        <th class="pb-3">Khách hàng</th>
+                        <th class="pb-3">Sách</th>
+                        <th class="pb-3">Số tiền</th>
+                        <th class="pb-3">Ngày</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="border-t">
+                        <td class="py-3">DH001</td>
+                        <td>Nguyễn Văn A</td>
+                        <td>Nhà Giả Kim</td>
+                        <td>150,000 VNĐ</td>
+                        <td>14/09/2025</td>
+                    </tr>
+                    <tr class="border-t">
+                        <td class="py-3">DH002</td>
+                        <td>Trần Thị B</td>
+                        <td>Đắc Nhân Tâm</td>
+                        <td>200,000 VNĐ</td>
+                        <td>13/09/2025</td>
+                    </tr>
+                    <tr class="border-t">
+                        <td class="py-3">DH003</td>
+                        <td>Lê Văn C</td>
+                        <td>Harry Potter</td>
+                        <td>300,000 VNĐ</td>
+                        <td>12/09/2025</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Dữ liệu mẫu cho thống kê và biểu đồ
+        const sampleData = {
+            '2025-09-08_2025-09-14': { // Tuần này
+                totalBooks: 1234,
+                totalBooksTrend: 'Tăng 5%',
+                revenue: 2500000,
+                revenueDisplay: '2,500,000 VNĐ',
+                revenueTrend: 'Tăng 8%',
+                newOrders: 156,
+                newOrdersTrend: 'Giảm 2%',
+                chartData: [ // Doanh thu theo ngày
+                    { x: '09/08', y: 300000 },
+                    { x: '09/09', y: 320000 },
+                    { x: '09/10', y: 350000 },
+                    { x: '09/11', y: 380000 },
+                    { x: '09/12', y: 400000 },
+                    { x: '09/13', y: 420000 },
+                    { x: '09/14', y: 430000 }
+                ]
+            },
+            '2025-09-01_2025-09-14': { // Tháng này
+                totalBooks: 3500,
+                totalBooksTrend: 'Tăng 10%',
+                revenue: 7000000,
+                revenueDisplay: '7,000,000 VNĐ',
+                revenueTrend: 'Tăng 12%',
+                newOrders: 450,
+                newOrdersTrend: 'Tăng 5%',
+                chartData: [ // Doanh thu theo tuần
+                    { x: 'Tuần 1 (01-07/09)', y: 3200000 },
+                    { x: 'Tuần 2 (08-14/09)', y: 3800000 }
+                ]
+            },
+            '2025-08-01_2025-08-31': { // Tháng trước
+                totalBooks: 3000,
+                totalBooksTrend: 'Giảm 3%',
+                revenue: 6000000,
+                revenueDisplay: '6,000,000 VNĐ',
+                revenueTrend: 'Giảm 5%',
+                newOrders: 400,
+                newOrdersTrend: 'Giảm 4%',
+                chartData: [ // Doanh thu theo tuần
+                    { x: 'Tuần 1 (01-07/08)', y: 1500000 },
+                    { x: 'Tuần 2 (08-14/08)', y: 1600000 },
+                    { x: 'Tuần 3 (15-21/08)', y: 1400000 },
+                    { x: 'Tuần 4 (22-31/08)', y: 1500000 }
+                ]
+            },
+            '2025-09-13_2025-09-13': {
+                totalBooks: 1100,
+                totalBooksTrend: 'Tăng 3%',
+                revenue: 2200000,
+                revenueDisplay: '2,200,000 VNĐ',
+                revenueTrend: 'Tăng 6%',
+                newOrders: 140,
+                newOrdersTrend: 'Tăng 1%',
+                chartData: [{ x: '09/13', y: 2200000 }]
+            },
+            '2025-09-12_2025-09-12': {
+                totalBooks: 1000,
+                totalBooksTrend: 'Giảm 2%',
+                revenue: 2000000,
+                revenueDisplay: '2,000,000 VNĐ',
+                revenueTrend: 'Giảm 4%',
+                newOrders: 130,
+                newOrdersTrend: 'Giảm 3%',
+                chartData: [{ x: '09/12', y: 2000000 }]
+            }
+        };
+
+        // Khởi tạo biểu đồ ApexCharts
+        const options = {
+            chart: {
+                type: 'line',
+                height: 256, // Tương ứng h-64
+                toolbar: { show: false }
+            },
+            series: [{
+                name: 'Doanh thu (VNĐ)',
+                data: sampleData['2025-09-08_2025-09-14'].chartData
+            }],
+            xaxis: {
+                type: 'category'
+            },
+            yaxis: {
+                labels: {
+                    formatter: function (value) {
+                        return (value / 1000000) + 'M VNĐ';
+                    }
+                }
+            },
+            colors: ['#2563eb'],
+            dataLabels: { enabled: false },
+            stroke: {
+                curve: 'smooth',
+                width: 3
+            },
+            annotations: {
+                points: [{
+                    x: sampleData['2025-09-08_2025-09-14'].chartData[0].x,
+                    y: Math.max(...sampleData['2025-09-08_2025-09-14'].chartData.map(d => d.y)) * 1.1,
+                    marker: { size: 0 },
+                    label: {
+                        text: 'Tổng: 2,500,000 VNĐ',
+                        offsetY: -20,
+                        style: {
+                            color: '#1f2937',
+                            background: '#f3f4f6',
+                            padding: { top: 4, right: 8, bottom: 4, left: 8 },
+                            fontSize: '12px',
+                            fontWeight: 600
+                        }
+                    }
+                }]
+            }
+        };
+        const revenueChart = new ApexCharts(document.querySelector('#revenueChart'), options);
+        revenueChart.render();
+
+        // Lấy phần tử input và nút
+        const startDateInput = document.getElementById('startDate');
+        const endDateInput = document.getElementById('endDate');
+        const weekFilter = document.getElementById('weekFilter');
+        const monthFilter = document.getElementById('monthFilter');
+        const lastMonthFilter = document.getElementById('lastMonthFilter');
+
+        // Ngày hiện tại
+        const today = '2025-09-14';
+        startDateInput.max = today;
+        endDateInput.max = today;
+        startDateInput.value = today;
+        endDateInput.value = today;
+
+        // Hàm cập nhật thống kê và biểu đồ
+        function updateStats(startDate, endDate) {
+            const key = `${startDate}_${endDate}`;
+            const data = sampleData[key] || sampleData['2025-09-08_2025-09-14']; // Mặc định tuần này
+            document.getElementById('totalBooks').textContent = data.totalBooks;
+            document.getElementById('totalBooksTrend').textContent = data.totalBooksTrend;
+            document.getElementById('revenue').textContent = data.revenueDisplay;
+            document.getElementById('revenueTrend').textContent = data.revenueTrend;
+            document.getElementById('newOrders').textContent = data.newOrders;
+            document.getElementById('newOrdersTrend').textContent = data.newOrdersTrend;
+
+            // Cập nhật biểu đồ
+            revenueChart.updateSeries([{ data: data.chartData }]);
+            revenueChart.updateOptions({
+                annotations: {
+                    points: [{
+                        x: data.chartData[0].x,
+                        y: Math.max(...data.chartData.map(d => d.y)) * 1.1,
+                        marker: { size: 0 },
+                        label: {
+                            text: `Tổng: ${data.revenueDisplay}`,
+                            offsetY: -20,
+                            style: {
+                                color: '#1f2937',
+                                background: '#f3f4f6',
+                                padding: { top: 4, right: 8, bottom: 4, left: 8 },
+                                fontSize: '12px',
+                                fontWeight: 600
+                            }
+                        }
+                    }]
+                }
+            });
+        }
+
+        // Hàm tính ngày tuần này
+        function getThisWeek() {
+            const end = new Date('2025-09-14');
+            const start = new Date(end);
+            start.setDate(end.getDate() - 6); // 7 ngày trước
+            return {
+                start: start.toISOString().split('T')[0],
+                end: end.toISOString().split('T')[0]
+            };
+        }
+
+        // Hàm tính tháng này
+        function getThisMonth() {
+            return {
+                start: '2025-09-01',
+                end: '2025-09-14'
+            };
+        }
+
+        // Hàm tính tháng trước
+        function getLastMonth() {
+            return {
+                start: '2025-08-01',
+                end: '2025-08-31'
+            };
+        }
+
+        // Sự kiện khi thay đổi ngày
+        startDateInput.addEventListener('change', () => {
+            if (startDateInput.value && endDateInput.value) {
+                updateStats(startDateInput.value, endDateInput.value);
+            }
+        });
+        endDateInput.addEventListener('change', () => {
+            if (startDateInput.value && endDateInput.value) {
+                updateStats(startDateInput.value, endDateInput.value);
+            }
+        });
+
+        // Sự kiện nút lọc nhanh
+        weekFilter.addEventListener('click', () => {
+            const { start, end } = getThisWeek();
+            startDateInput.value = start;
+            endDateInput.value = end;
+            updateStats(start, end);
+        });
+
+        monthFilter.addEventListener('click', () => {
+            const { start, end } = getThisMonth();
+            startDateInput.value = start;
+            endDateInput.value = end;
+            updateStats(start, end);
+        });
+
+        lastMonthFilter.addEventListener('click', () => {
+            const { start, end } = getLastMonth();
+            startDateInput.value = start;
+            endDateInput.value = end;
+            updateStats(start, end);
+        });
+
+        // Khởi tạo với tuần này
+        const { start, end } = getThisWeek();
+        startDateInput.value = start;
+        endDateInput.value = end;
+        updateStats(start, end);
+    </script>
+</body>
+</html>

@@ -76,7 +76,12 @@ Route::post('/lien-he', [HomeController::class, 'submitContactForm'])->name('con
 // =====================
 Route::prefix('admin')->middleware('auth', 'verified', 'admin')->name('admin.')->group(function () {
 
+    // Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+   // Route hiển thị trang dashboard
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+
+    // Route trả JSON dữ liệu cho AJAX
+    Route::post('/dashboard/data', [DashboardController::class, 'data'])->name('dashboard.data');
 
     // Quản lý Users
     Route::prefix('users')->name('users.')->group(function () {
